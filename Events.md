@@ -187,7 +187,7 @@ data: {
 
 
 ### - Poll Finished
-This is the Event for when a poll expires. It only occurs as an Event to the expiration system message. I'm not sure what `conversation` refers to. Under `options`, every poll option has a group of 4 values. So if there were 3 options, there would be 3 `id`s, 3 `title`s, etc. 
+This is the Event for when a poll expires. It only occurs as an Event to the expiration system message. I'm not sure what `conversation` refers to. Under `options`, every poll option has a group of 4 values. So if there were 3 options, there would be 3 `id`s and 3 `title`s. If an option received no votes, the `votes` and `voter_ids` values will not exist.
 ```
 type: "poll.finished"
 data: {
@@ -195,10 +195,12 @@ data: {
 		id: (id num)
 	},
 	options: {
-		id: (int) # starting at 1, increasing by 1 for each poll option)
-		title: (string) # name of poll option
-		votes: (int)
-		voter_ids: [(id num)...]
+		{
+			id: (int) # starting at 1, increasing by 1 for each poll option)
+			title: (string) # name of poll option
+			votes: (int)
+			voter_ids: [(id num)...]
+		}...
 	}
 }
 ```
