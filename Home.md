@@ -3,8 +3,11 @@ If you're looking for installation instructions, see the README. This wiki will 
 Enjoy (:
 
 ### Messages
-![Attachments Meme](https://imgs.search.brave.com/-zwOVMuP70LhpNxeyj8unLnMc02NmVFd19lWqmwnoH0/rs:fit:200:202:1/g:ce/aHR0cHM6Ly9waWNz/Lm1lLm1lL3RodW1i/X3doeS1jYW50LXlv/dS1lbWFpbC1hLXBo/b3RvLXRvLWEtamVk/aS10aGVzdXBlcm1l/bWUtNzY3MTM3OC5w/bmc)
+![Attachments Meme](https://pics.me.me/why-cant-you-email-a-photo-to-a-jedi-thesupermeme-7671378.png)
 - [Attachments](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Attachments)
+
+
+[Events Meme](https://pics.me.me/image-that-precede-unfortunate-events-72013570.png)
 - [Events](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Events)
 
 
