@@ -217,7 +217,7 @@ This is the Event for the reminder to vote on a poll. It only occurs as an Event
 type: "message.deleted"
 data: {
 	message_id: (id num)
-	deleted_at: (epoch time int) # see [Poll Reminder](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Events#poll-reminder) for more info)
+	deleted_at: (epoch time int) # see the Poll Reminder section for more info)
 	deletion_actor: (string) # I've only encountered "sender" (self-deleted), but if someone deleted another person's message it could be different
 	deleter_id: (id num)
 }
