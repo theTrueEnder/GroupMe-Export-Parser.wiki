@@ -33,21 +33,25 @@ charmap: (array) [ {pack_id} , {offset} ] # pack_id and offset are the coordinat
 
 ## Messages
 
+If you're familiar with linked lists, this will give you some flashbacks. The user and reply id's refer to the message that is being replied to, and the `base_reply_id` is the first message to be replied. Usually, `reply_id` and `base_reply_id` will be the same, but if you have multi-reply chains then it can be useful.
+```
+type: "reply"
+user_id: (id num) # sender id of reply parent
+reply_id: (id num) # message id of parent reply
+base_reply_id: (id num) # first message of reply chain
+```
 
-type: reply
-	user_id: sender id of reply parent
-	reply_id: message id of parent reply
-	base_reply_id: first message of reply chain
-
-
-loci = [12, 13],[71,13]
-type = mentions
-	user_ids = list of user ids mentioned
-
-
-type: autokicked_member
-user_id
-
+If the user uses an @mention in the message text, this Attachment is automatically generated. The `user_ids` are sorted by occurrence (first in the list is first @mentioned in text). I have no idea what `loci` means.
+```
+type: "mentions"
+	user_ids: [(id num)...] # list of user ids mentioned
+loci: [int, int]... # one pair for each mention. Example: [12, 13],[71,13]
+```
+Paired with the eponymous Event. Pretty self-explanatory.
+```
+type: "autokicked_member"
+user_id: (id num) # id of autokicked member
+```
 
 
 
