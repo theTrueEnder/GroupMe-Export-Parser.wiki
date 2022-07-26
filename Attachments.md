@@ -83,16 +83,16 @@ This coincides with the `poll.created` event. Pretty simple, gives you the poll 
 ```
 type: "poll"
 poll_id: (id num)
+```
 
 
 ### Location
 Pretty self-explanatory, the `name` is what the user called the location, and `lat` and `lng` are the latitude and longitude, respectively.
 ```
-type: "location" {
-	name: (string), # user title for the location
-	lat: (string), # latitude of location
-	lng: (string) # longitude of location
-}
+type: "location"
+name: (string), # user title for the location
+lat: (string), # latitude of location
+lng: (string) # longitude of location
 ```
 
 
