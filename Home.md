@@ -11,5 +11,7 @@ Enjoy (:
 ### [Events](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Events)
 
 
+***
+
 *I'm a ~~broke~~ college student so have some mercy...
 Feel free to contact me either through GitHub or at <torrangalactic@pm.me>*
