@@ -16,11 +16,13 @@ type: "image"
 source_url: (string) # template image url
 url: (string) # derivative image url
 ```
+
 Virtually identical to the image attachment; the `preview_url` is the thumbnail preview of the video and the `url` is the link to the video itself.
 ```
 type: "video"
 preview_url: (string) # video thumbnail/preview image
 url: (string) # video url
+```
 
 These...are a pain. This Attachment is for GroupMe's built-in emoji ~~that nobody uses~~. Unfortunately, since they're GroupMe-specific, they have no Unicode equivalent, so the `placeholder` is used instead. Annoyingly, this placeholder (at least for me), defaults to an unrecognized character symbol �. To mitigate this, you either need to edit the JSON directly (which recommend avoiding), build-in logic that detects this attachment and changes the message text accordingly in some way (to be accurate, you would need to make a table of equivalent emoji which is a massive time sink-hole), or simply catch the � character and delete it out of the message itself (the simplest solution and the one I use currently).
 ```
@@ -29,25 +31,7 @@ placeholder: (string) # GroupMe API says that ☃, or U+2603 is the default plac
 charmap: (array) [ {pack_id} , {offset} ] # pack_id and offset are the coordinates to the specific emoji in the GroupMe directory
 ```
 
-
-
-type: location
-	name (string) required
-	lat (string) required
-	lng (string) required
-
-type: split
-	token (string) required
-
-
-
-
-type: poll
-poll_id
-
-
-type: file
-file_id (dunno what this is)
+## Messages
 
 
 type: reply
@@ -61,10 +45,46 @@ type = mentions
 	user_ids = list of user ids mentioned
 
 
-charmap [1,18]
-placeholder = bad char
-type = emoji
-
-
 type: autokicked_member
 user_id
+
+
+
+
+
+## Miscellaneous
+
+This coincides with the `poll.created` event. Pretty simple, gives you the poll id as well. I can't think of a situation this would be useful if you have the `poll.created` event already.
+```
+type: "poll"
+poll_id: (id num)
+
+Pretty self-explanatory, the `name` is what the user called the location, and `lat` and `lng` are the latitude and longitude, respectively.
+```
+type: "location" {
+	name: (string), # user title for the location
+	lat: (string), # latitude of location
+	lng: (string) # longitude of location
+}
+```
+
+The `file_id` is always an 8-4-4-4-12 hyphen-separated series. After doing some internet-scouring I *think* it's a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)? All I can think is that this could be used for database structuring/referencing? Maybe? I don't know why or when this would be useful.
+Example `file_id`s:
+- ce95c0f0-6e15-4f24-9fb6-0be887522692
+- a15983e3-45f6-4f4f-a399-58ca95672464
+It seems to also be connected with the following line that is appended to the `text` attribute. I can't find a relation between the UUID and the 8 identifier characters at the end of the link.
+"Shared a document: https://s.groupme.com/########"
+```
+type: "file"
+file_id: (string?) # UUID
+```
+
+To be honest I have no idea what this is. All I can find when I do some searches are authentication-based stuff. Never actually encountered this before. **Let me know if you figure this out.**
+```
+type: "split"
+token: (string) # ?????
+```
+
+
+
+
