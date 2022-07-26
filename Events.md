@@ -13,9 +13,9 @@ type: "membership.nickname_changed"
 data: {
 	user: { 
 		id: (id num)
-		nickname: (user's original nickname)
+		nickname: (string) # user's original nickname
 	}
-	name: (user's new nickname)
+	name: (string) # user's new nickname
 }
 ```
 
@@ -27,7 +27,7 @@ type: "membership.announce.joined"
 data: {
 	user: { 
 		id: (id num)
-		nickname: (user's original nickname)
+		nickname: (string) # user's original nickname
 	}
 }
 ```
@@ -41,12 +41,12 @@ data: {
 	added_users: {
 		{
 			id: (id num)
-			nickname: (added user's nickname)
+			nickname: (string) # added user's nickname
 		}...
 	},
 	adder_user: {
 		id: (id num)
-		nickname: (adding user's nickname
+		nickname: (string) # adding user's nickname
 	}
 }
 ```
@@ -59,7 +59,7 @@ type: "membership.notifications.exited"
 data: {
 	removed_user: {
 		id: (id num)
-		nickname: (exited user nickname)
+		nickname: (string) # exited user nickname
 	}
 }
 ```
@@ -72,11 +72,11 @@ type: "membership.notifications.removed"
 data: {
 	remover_user: {
 		id: (id num)
-		nickname: (removing user nickname)
+		nickname: (string) # removing user nickname
 	},
 	removed_user: {
 		id: (id num)
-		nickname: (removed user nickname
+		nickname: (string) # removed user nickname
 	}
 }
 ```
@@ -89,7 +89,7 @@ type: "membership.notifications.autokicked"
 data: {
 	user: {
 		id: (id num)
-		nickname: (kicked user nickname)
+		nickname: (string) # kicked user's nickname
 	}
 }
 ```
@@ -106,9 +106,9 @@ type: "group.avatar_change"
 data: {
 	user: {
 		id: (id num)
-		nickname: (avatar changing user nickname)
+		nickname: (string) # avatar changing user's nickname
 	},
-	avatar_url: (image url to the new avatar)
+	avatar_url: (url string) (image url to the new avatar)
 }
 ```
 
@@ -120,12 +120,12 @@ type: "group.like_icon_set"
 data: {
 	user: {
 		id: (id num)
-		nickname: (icon changing user nickname)
+		nickname: (string) # icon changing user's nickname
 	},
 	like_icon: {
 		pack_id: (int)
 		pack_index: (int)
-		type: "emoji"
+		type: (string) # only encountered "emoji"
 }
 ```
 
@@ -137,9 +137,9 @@ type: "group.name_change"
 data: {
 	user: {
 		id: (id num)
-		nickname: (name changing user nickname)
+		nickname: (string) # name changing user's nickname
 	},
-	name: (new group name)
+	name: (string) # new group name
 }
 ```
 
@@ -155,15 +155,15 @@ type: "poll.created"
 data: {
 	conversation: {
 		id: (id num)
-		nickname: (name changing user nickname)
+		nickname: (string) # name changing user's nickname
 	},
 	poll: {
-		id: (poll id num)
-		subject: (poll title)
+		id: (id num)
+		subject: (string) # poll title
 	},
 	user: {
 		id: (id num)
-		nickname: (poll creating user nickname)
+		nickname: (string) # poll creating user's nickname
 	}
 }
 ```
@@ -178,9 +178,9 @@ data: {
 		id: (id num)
 	},
 	poll: {
-		expiration: (int)
-		id: (poll id num)
-		subject: (poll title)
+		expiration: (epoch time int)
+		id: (id num)
+		subject: (string) # poll title
 	}
 }
 ```
@@ -195,8 +195,8 @@ data: {
 		id: (id num)
 	},
 	options: {
-		id: (int starting at 1, increasing by 1 for each poll option)
-		title: (name of poll option)
+		id: (int) # starting at 1, increasing by 1 for each poll option)
+		title: (string) # name of poll option
 		votes: (int)
 		voter_ids: [(id num)...]
 	}
@@ -215,7 +215,7 @@ This is the Event for the reminder to vote on a poll. It only occurs as an Event
 type: "message.deleted"
 data: {
 	message_id: (id num)
-	deleted_at: (epoch time, see [Poll Reminder](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Events#poll-reminder) for more info)
+	deleted_at: (epoch time int) # see [Poll Reminder](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Events#poll-reminder) for more info)
 	deletion_actor: (string) # I've only encountered "sender" (self-deleted), but if someone deleted another person's message it could be different
 	deleter_id: (id num)
 }
