@@ -2,7 +2,9 @@
 
 Attachments can be chained, and some, like `poll`, occur simultaneously with *Events*. 90% of Attachments (in my experience) are used for replies, images, and videos.
 
-## Media
+## **Media**
+
+***
 
 ### Image
 This is the standard image attachment
@@ -39,7 +41,9 @@ charmap: (array) [ {pack_id} , {offset} ] # pack_id and offset are the coordinat
 ```
 
 
-## Messages
+## **Messages**
+
+***
 
 
 ### Reply
@@ -69,7 +73,9 @@ user_id: (id num) # id of autokicked member
 ```
 
 
-## Miscellaneous
+## **Miscellaneous**
+
+***
 
 
 ### Poll
