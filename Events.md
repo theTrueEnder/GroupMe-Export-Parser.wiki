@@ -149,7 +149,7 @@ data: {
 ***
 
 ### Poll Created
-This is the Event for when a user creates a poll. It occurs simultaneously with the [Poll Attachment](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Attachments#poll). I'm not sure what `conversation` refers to. The `[poll][id]` is referred to in the following `poll.reminder` and `poll.expired` Events. If you're wanting to see the poll choices and votes, see [poll.expired](
+This is the Event for when a user creates a poll. It occurs simultaneously with the [Poll Attachment](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Attachments#poll). I'm not sure what `conversation` refers to. The `[poll][id]` is referred to in the following `poll.reminder` and `poll.expired` Events. If you're wanting to see the poll choices and votes, see [poll.finished](https://github.com/theTrueEnder/GroupMe-Export-Parser/wiki/Events#poll-finished).
 ```
 type: "poll.created"
 data: {
@@ -170,7 +170,7 @@ data: {
 
 
 ### Poll Reminder
-This is the Event for when a user creates a poll. It only occurs as an Event to the reminder system message. I'm not sure what `conversation` refers to. The `expiration` value is an integer that refers to the expiration of the poll in [Epoch Time](https://en.wikipedia.org/wiki/Unix_time). [An easy 2-way Epoch Time converter can be found here](https://www.epochconverter.com/). I use the `datetime` package to do the conversion in my code.
+This is the Event for the reminder to vote on a poll. It only occurs as an Event to the reminder system message. I'm not sure what `conversation` refers to. The `expiration` value is an integer that refers to the expiration of the poll in [Epoch Time](https://en.wikipedia.org/wiki/Unix_time). [An easy 2-way Epoch Time converter can be found here](https://www.epochconverter.com/). I use the `datetime` package to do the conversion in my code.
 ```
 type: "poll.reminder"
 data: {
@@ -186,28 +186,22 @@ data: {
 ```
 
 
-type: poll.finished
-data:
-	conversation:
-		id
-	options:
-		id
-		title
-		votes
-		voter_ids
-		id (2)
-		title (2)
-		votes (2)
-		voter_ids (2)
-		...
-	poll:
-		id
-		subject
-
-
-
-
-
+### Poll Finished
+This is the Event for when a poll expires. It only occurs as an Event to the expiration system message. I'm not sure what `conversation` refers to. Under `options`, every poll option has a group of 4 values. So if there were 3 options, there would be 3 `id`s, 3 `title`s, etc. 
+```
+type: "poll.finished"
+data: {
+	conversation: {
+		id: (id num)
+	},
+	options: {
+		id: (int starting at 1, increasing by 1 for each poll option)
+		title: (name of poll option)
+		votes: (int)
+		voter_ids: [(id num)...]
+	}
+}
+```
 
 
 ## **Miscellaneous**
@@ -215,9 +209,14 @@ data:
 ***
 
 
-type: message.deleted
-data:
-	message_id
-	deleted_at (time, epoch?)
-	deletion_actor: sender (as opposed to?)
-	deleter_id
+### Message Deleted
+This is the Event for the reminder to vote on a poll. It only occurs as an Event to the reminder system message. I'm not sure what `conversation` refers to. The `expiration` value is an integer that refers to the expiration of the poll in [Epoch Time](https://en.wikipedia.org/wiki/Unix_time). [An easy 2-way Epoch Time converter can be found here](https://www.epochconverter.com/). I use the `datetime` package to do the conversion in my code.
+```
+type: "message.deleted"
+data: {
+	message_id: (id num)
+	deleted_at: (epoch time, see XXX)
+	deletion_actor: (string) # I've only encountered "sender" (self-deleted), but if someone deleted another person's message it could be different
+	deleter_id: (id num)
+}
+```
