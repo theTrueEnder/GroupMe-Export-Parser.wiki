@@ -2,7 +2,7 @@ The GroupMe export and parsing processes can be complicated and unintuitive at t
 
 The first step is to obtain a folder with all of the chat information. That can be done with the instructions [here](https://support.microsoft.com/en-us/office/how-do-i-export-my-groupme-data-1f6875bf-7871-4ade-8608-4c606cd5f518). Once the export is prepared and downloaded, you're ready to begin!
 
-***NOTE: Do NOT rename any files inside of the export folder! The parser relies on finding the files with the default names; changing them will cause the parser to fail.***
+> ***NOTE: Do NOT rename any files inside of the export folder! The parser relies on finding the files with the default names; changing them will cause the parser to fail.***
 
 The file structure looks like this:
 <Get image>
