@@ -1,5 +1,3 @@
-# Overview
-
 The GroupMe export and parsing processes can be complicated and unintuitive at times, so I will try my best to clear that up here! Let's get into it
 
 The first step is to obtain a folder with all of the chat information. That can be done with the instructions [here](https://support.microsoft.com/en-us/office/how-do-i-export-my-groupme-data-1f6875bf-7871-4ade-8608-4c606cd5f518). Once the export is prepared and downloaded, you're ready to begin!
@@ -21,6 +19,8 @@ conversation.json
 message.json
 poll.json
 ```
+
+***
 
 ## - Gallery (folder)
 
@@ -55,6 +55,7 @@ The last item in the `Gallery` folder is `manifest.json`. This is a list of all 
 ```
 For non-image/videos, the url will be empty (two quotes, not `None` or `null`).
 
+***
 
 ## - Likes (folder)
 
@@ -70,6 +71,7 @@ These are all the messages that you sent that were liked by at least one person.
 
 The opposite of `for_me.json`, these are all the messages that you have liked.   
 
+***
 
 Now here are the 3 most important files:
 
@@ -77,6 +79,7 @@ Now here are the 3 most important files:
 
 This JSON contains the metadata of the chat. It contains a variety of information, from the chat name, type, settings, image, number of images sent, to the like icon. However, most importantly, it contains a `member` list, with the `user_id`'s and nicknames of every user that has ever been in the chat.
 
+***
 
 ## - message.json
 
@@ -101,6 +104,8 @@ This is the most important file. It contains the entire message history of the c
 }
 ```
 This information contains virtually everything you need to recreate the GroupMe conversation (although having the other files can save time and complexity). 
+
+***
 
 ### - poll.json
 
